@@ -1,3 +1,5 @@
-# Jupyter Notebook Finite-Difference-Code 2D
+# 2D acoustic wave simulation in Jupyter
 
-The Jupyter Notebook Python Finite-Difference code is tested with **Python 3.9**. The modules **numpy** and **matplotlib** are required.
+See the [setup instructions](../../README.md#quick-start) for Python 3.15 and dependencies. Run cells from top to bottom. Start the kernel in the notebook folder or repository root. The notebooks look for their own folder from the kernel working directory and its parents. If the notebook file cannot be located, they use the working directory.
+
+Start with [FD_2D_DX4_DT2.ipynb](FD_2D_DX4_DT2.ipynb). The three pressure traces are saved in `Seismograms/`. The `_fast` versions use vectorized grid updates with the same model parameters.

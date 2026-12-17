@@ -1,21 +1,17 @@
-# Jupyter Notebook Finite-Difference Code
+# 1D acoustic wave simulation in Jupyter
 
-The Jupyter Notebook Python Finite-Difference code has been tested with **Python 3.9**. The required modules are **numpy** and **matplotlib**.
+See the [setup instructions](../../README.md#quick-start) for Python 3.15 and dependencies. Run cells from top to bottom. Start the kernel in the notebook folder or repository root. The notebooks look for their own folder from the kernel working directory and its parents. If the notebook file cannot be located, they use the working directory.
 
-There are two versions of each file. Files without `_fast` in their names are identical to the Matlab versions. The `_fast` versions utilize vectorization of the loops over the grid points, resulting in a significant speedup of the code. In Matlab, this vectorization is automatically performed in the background; therefore, no speedup could be achieved by adding this to the Matlab code.
+Start with [FD_1D_DX4_DT2.ipynb](FD_1D_DX4_DT2.ipynb). The three pressure traces are saved in `Seismograms/`. The `_fast` versions use vectorized grid updates with the same model parameters.
 
-## Compare Accuracy
+## Compare accuracy
 
-To compare the accuracy of the different temporal and spatial orders, you can use the `FD_1D_compare.ipynb` notebook, which plots the seismograms of each FD-script available in this repository.
+Run these five simulations before opening the comparison. Regenerate all five files after changing model parameters.
 
-Before using this notebook, you must run the `*_fast.ipynb` notebooks, which produce and save the seismograms:
+- [FD_1D_DX4_DT2_fast.ipynb](FD_1D_DX4_DT2_fast.ipynb)
+- [FD_1D_DX4_DT3_ABS_fast.ipynb](FD_1D_DX4_DT3_ABS_fast.ipynb)
+- [FD_1D_DX4_DT4_ABS_fast.ipynb](FD_1D_DX4_DT4_ABS_fast.ipynb)
+- [FD_1D_DX4_DT4_LW_fast.ipynb](FD_1D_DX4_DT4_LW_fast.ipynb)
+- [FD_1D_DX8_DT2_fast.ipynb](FD_1D_DX8_DT2_fast.ipynb)
 
-```
-FD_1D_DX4_DT3_ABS_fast.ipynb
-FD_1D_DX4_DT4_ABS_fast.ipynb
-FD_1D_DX4_DT4_LW_fast.ipynb
-FD_1D_DX4_DT2_fast.ipynb
-FD_1D_DX8_DT2_fast.ipynb
-```
-If you encounter an error while using `FD_1D_compare.ipynb`, double-check that the seismograms are stored inside the `Seismograms/` folder.
-
+Run [FD_1D_compare.ipynb](FD_1D_compare.ipynb) to overlay the receiver traces.

@@ -28,8 +28,9 @@ FD_2D_DX4_DT3_ABS
 close all; clear all;
 
 %% Read Seismograms
-FD_4_2=load('Seismograms/FD_2D_DX4_DT2.mat');
-FD_4_3_ABS=load('Seismograms/FD_2D_DX4_DT3_ABS.mat');
+outdir = fullfile(fileparts(mfilename('fullpath')), 'Seismograms');
+FD_4_2=load(fullfile(outdir, 'FD_2D_DX4_DT2.mat'));
+FD_4_3_ABS=load(fullfile(outdir, 'FD_2D_DX4_DT3_ABS.mat'));
 
 % Calculate time vector
 t=0:FD_4_2.dt:(FD_4_2.T-FD_4_2.dt);

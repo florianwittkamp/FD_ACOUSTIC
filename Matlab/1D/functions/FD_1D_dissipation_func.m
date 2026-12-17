@@ -43,5 +43,5 @@ switch temporal_order;
     otherwise
         error('Temporal-order not implemented')
 end
-return_value=dissipation;
+return_value=double(dissipation);
 end

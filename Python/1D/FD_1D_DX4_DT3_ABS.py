@@ -20,8 +20,12 @@
 print(" ")
 print("Starting FD_1D_DX4_DT3_ABS")
 
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
+
+seismograms = Path(__file__).resolve().parent / "Seismograms"
+seismograms.mkdir(exist_ok=True)
 
 ## Input Parameter
 
@@ -145,6 +149,8 @@ for n in range(2,nt):
         Seismogramm[0,n]=p[xrec1]
         Seismogramm[1,n]=p[xrec2]
         Seismogramm[2,n]=p[xrec3]
+
+np.save(seismograms / "FD_1D_DX4_DT3_ABS",Seismogramm)
 
 ## Plot seismograms
 plt.figure(4)

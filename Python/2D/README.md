@@ -1,3 +1,5 @@
-# Python Finite-Difference-Code 2D
+# 2D acoustic wave simulation in Python
 
-The Python Finite-Difference code is tested with **Python 3.9**. The modules **numpy** and **matplotlib** are required.
+See the [setup instructions](../../README.md#quick-start) for Python 3.15 and dependencies. The scripts resolve paths relative to their own location.
+
+Start with [FD_2D_DX4_DT2.py](FD_2D_DX4_DT2.py). The three pressure traces are saved in `Seismograms/`.

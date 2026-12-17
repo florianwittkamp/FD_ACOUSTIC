@@ -12,8 +12,12 @@
 # Spatial fourth-order accuracy  $O(\Delta X^4)$
 
 # ##  Initialisation
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
+
+seismograms = Path(__file__).resolve().parent / "Seismograms"
+seismograms.mkdir(exist_ok=True)
 
 ## Input Parameter
 
@@ -31,9 +35,9 @@ xscr = 100  # Source position (in grid points) in X
 yscr = 100  # Source position (in grid points) in Y
 
 # Receiver
-xrec1=100; yrec1=80;  # Position Reciever 1 (in grid points)
-xrec2=100; yrec2=100;  # Position Reciever 2 (in grid points)
-xrec3=100; yrec3=120;# Position Reciever 3 (in grid points)
+xrec1=100; yrec1=120;  # Position Reciever 1 (in grid points)
+xrec2=100; yrec2=130;  # Position Reciever 2 (in grid points)
+xrec3=100; yrec3=140;# Position Reciever 3 (in grid points)
 
 # Velocity and density
 modell_v = 3000*np.ones((ny,nx))
@@ -157,7 +161,7 @@ print("Finished time stepping!")
 # ## Save seismograms
 
 ## Save seismograms
-np.save("Seismograms/FD_2D_DX4_DT2",Seismogramm)
+np.save(seismograms / "FD_2D_DX4_DT2",Seismogramm)
 
 # ## Plotting
 

@@ -20,7 +20,7 @@
 disp(' ');
 disp(['Starting ', mfilename ]);
 close all, clear all;
-seiscolor=load('colorbar.txt');
+seiscolor=load(fullfile(fileparts(mfilename('fullpath')), 'colorbar.txt'));
 
 %% Input Parameter
 
@@ -28,21 +28,21 @@ seiscolor=load('colorbar.txt');
 c1=20;  % Number of grid points per dominant wavelength
 c2=0.5; % CFL-Number
 nx=200; ny=200; % Number of grid points
-T=10;    % Total propagation time 
+T=1;    % Total propagation time
 
 % Source Signal
 f0= 5;      % Center frequency Ricker-wavelet
 q0= 1;       % Maximum amplitude Ricker-Wavelet
-xscr = 100;  yscr = 100; % Source position (in grid points)
+xscr = 101;  yscr = 101; % Source position (in grid points)
 
 % Receiver
-xrec1=100; yrec1=120;  % Position Reciever 1 (in grid points)
-xrec2=100; yrec2=130;  % Position Reciever 2 (in grid points)
-xrec3=100; yrec3=140;  % Position Reciever 3 (in grid points)
+xrec1=101; yrec1=121;  % Position Reciever 1 (in grid points)
+xrec2=101; yrec2=131;  % Position Reciever 2 (in grid points)
+xrec3=101; yrec3=141;  % Position Reciever 3 (in grid points)
 
 % Velocity and density
 modell_v=[3000*ones(ny,nx)]; % P-wave velocity in m/s
-rho=[2200*ones(ny,nx)];        % Density in g/cm^3
+rho=[2.2*ones(ny,nx)];        % Density in g/cm^3
 
 %% Preparation 
 
@@ -132,11 +132,11 @@ c9=dt^3/24;
 %% Time stepping
 disp('Starting time stepping...');
 tic;
-for n=2:nt-1;
+for n=3:nt;
     
      % Update velocity
-    for kx=5:nx-5;
-        for ky=5:ny-5;
+    for kx=6:nx-4;
+        for ky=6:ny-4;
             
             % Calculating spatial derivative
                         p_x(ky,kx)=c1*(p(ky,kx+1)-p(ky,kx))...
@@ -158,11 +158,11 @@ for n=2:nt-1;
     vy_y2=vy_y;
     
     % Inject source wavelet
-    p(yscr,xscr)=p(yscr,xscr)+(q(n)+q(n-1))/2;
+    p(yscr,xscr)=p(yscr,xscr)+q(n);
     
     % Update pressure
-    for kx=5:nx-5;
-        for ky=5:ny-5;
+    for kx=6:nx-4;
+        for ky=6:ny-4;
             
             % Calculating spatial derivative
             vx_x(ky,kx)=c1*(vx(ky,kx)-vx(ky,kx-1))...
@@ -184,7 +184,7 @@ for n=2:nt-1;
     
     % Save seismograms 
     Seismogramm(1,n)=p(yrec1,xrec1);
-    Seismogramm(2,n)=vy(yrec2,xrec2);
+    Seismogramm(2,n)=p(yrec2,xrec2);
     Seismogramm(3,n)=p(yrec3,xrec3);
     
     % Plot Snapshot
@@ -198,7 +198,7 @@ for n=2:nt-1;
         set(3,'Position',[570 678 840 630])
         ylabel('Depth in m')
         xlabel('Horizontal in m')
-        title(['Wavefield bei ', num2str(n*dt), 's'])
+        title(['Wavefield bei ', num2str(t(n)), 's'])
         rec1=plot(xrec1*dx-dx,yrec1*dy-dy);
         set(rec1,'MarkerSize',20,'Marker','.');
         rec2=plot(xrec2*dx-dx,yrec2*dy-dy);
@@ -212,7 +212,7 @@ for n=2:nt-1;
     end
 end
 time=toc;
-N_t=numel(2:nt-1);
+N_t=numel(3:nt);
 disp(['Finished with ', num2str(N_t),' time steps, in ',...
     num2str(time),' s']);
 disp(['Time pro time step: ', num2str(time/N_t),' in s (Average)']);
@@ -224,20 +224,22 @@ subplot(3,1,1)
 plot(t,Seismogramm(1,:));
 xlabel('Time in s');
 ylabel('Amplitude');
-title(['Receiver at ', num2str(dx*yrec1), ' m']);
+title(['Receiver at ', num2str(y(yrec1)), ' m']);
 subplot(3,1,2)
 plot(t,Seismogramm(2,:));
 xlabel('Time in s');
 ylabel('Amplitude');
-title(['Receiver at ', num2str(dx*yrec2), ' m']);
+title(['Receiver at ', num2str(y(yrec2)), ' m']);
 subplot(3,1,3)
 plot(t,Seismogramm(3,:));
 xlabel('Time in s');
 ylabel('Amplitude');
-title(['Receiver at ', num2str(dx*yrec3), ' m']);
+title(['Receiver at ', num2str(y(yrec3)), ' m']);
 
 disp(' ');
 
 % Save seismogram in matlab format
-output=['Seismograms/',mfilename,'.mat'];
+outdir = fullfile(fileparts(mfilename('fullpath')), 'Seismograms');
+if ~isfolder(outdir), mkdir(outdir); end
+output = fullfile(outdir, [mfilename '.mat']);
 save(output,'Seismogramm','dt','T','time','dx');

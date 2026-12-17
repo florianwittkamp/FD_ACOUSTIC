@@ -12,7 +12,7 @@
 disp(' ');
 disp(['Starting ', mfilename ]);
 clearvars; close all;
-addpath functions
+addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'))
 
 %% Input Parameter
 

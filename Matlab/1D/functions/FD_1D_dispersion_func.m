@@ -44,5 +44,5 @@ switch temporal_order;
     otherwise
         error('Temporal-order not implemented')
 end
-return_value=dispersion;
+return_value=double(dispersion);
 end

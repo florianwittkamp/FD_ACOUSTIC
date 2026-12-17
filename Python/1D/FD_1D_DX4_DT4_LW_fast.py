@@ -18,8 +18,12 @@
 print(" ")
 print("Starting FD_1D_DX4_DT4_LW_fast")
 
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
+
+seismograms = Path(__file__).resolve().parent / "Seismograms"
+seismograms.mkdir(exist_ok=True)
 
 ## Input Parameter
 
@@ -133,7 +137,7 @@ for n in range(2,nt):
 print("Finished time stepping!")
 
 ## Save seismograms
-np.save("Seismograms/FD_1D_DX4_DT4_LW_fast",Seismogramm)
+np.save(seismograms / "FD_1D_DX4_DT4_LW_fast",Seismogramm)
 
 ## Plot seismograms
 plt.figure(4)

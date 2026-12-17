@@ -19,7 +19,7 @@
 disp(' ');
 disp(['Starting ', mfilename ]);
 close all; clearvars;
-addpath functions
+addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'))
 
 %% Input Parameter
 spatial_order=4; % Spatial order of the FD scheme 
